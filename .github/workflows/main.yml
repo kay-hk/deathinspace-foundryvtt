@@ -21,8 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.release.tag_name || inputs.tag }}
 
       - name: Set release metadata
         env:
@@ -44,7 +42,7 @@ jobs:
           PY
 
       # Create a zip file with all files required by the system to add to the release
-      - run: zip -r ./system.zip CHANGELOG.md LICENSE.DIS LICENSE.MIT README.md system.json template.json assets/ css/ lang/ module/ packs/ templates/
+      - run: zip -r ./system.zip CHANGELOG.md LICENSE.DIS3PL LICENSE.MIT README.md system.json template.json assets/ css/ lang/ module/ packs/ templates/
 
       - name: Upload package files to release
         env:
