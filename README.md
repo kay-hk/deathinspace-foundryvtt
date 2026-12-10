@@ -1,6 +1,6 @@
 # Death in Space for Foundry VTT
 
-![Latest Release Download Count](https://img.shields.io/github/downloads/fvtt-fria-ligan/deathinspace-foundry-vtt/latest/system.zip)
+![Latest Release Download Count](https://img.shields.io/github/downloads/kay-hk/deathinspace-foundryvtt/latest/system.zip)
 
 An unoffical, community-supported system for playing [Death in Space](https://deathinspace.com/) on [Foundry VTT](http://foundryvtt.com/).
 
@@ -32,5 +32,4 @@ https://freeleaguepublishing.com/en/store/?product_id=7639126900994
 
 ## Developer Installation
 
-- Git clone the repo.
-- Rename the directory to "deathinspace" under your Foundry _Data/systems_ directory.
+- Place the repository in your Foundry User Data `Data/systems` directory as `deathinspace`. If you keep the checkout elsewhere, symlink it there. The directory name must match the system ID in `system.json`.

@@ -15,7 +15,7 @@
     "validate": "npm-run-all pretty-check lint",
     "watch": "gulp watch"
   },
-  "repository": "https://github.com/fvtt-fria-ligan/deathinspace-foundry-vtt.git",
+  "repository": "https://github.com/kay-hk/deathinspace-foundryvtt.git",
   "author": "mcglincy",
   "license": "MIT",
   "devDependencies": {

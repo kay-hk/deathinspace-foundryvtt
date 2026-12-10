@@ -57,6 +57,7 @@
   "gridUnits": "ft",
   "primaryTokenAttribute": "hp",
   "secondaryTokenAttribute": null,
-  "manifest": "https://github.com/fvtt-fria-ligan/deathinspace-foundry-vtt/releases/latest/download/system.json",
-  "download": "https://github.com/fvtt-fria-ligan/deathinspace-foundry-vtt/releases/latest/download/system.zip"
+  "url": "https://github.com/kay-hk/deathinspace-foundryvtt",
+  "manifest": "https://github.com/kay-hk/deathinspace-foundryvtt/releases/latest/download/system.json",
+  "download": "https://github.com/kay-hk/deathinspace-foundryvtt/releases/latest/download/system.zip"
 }
