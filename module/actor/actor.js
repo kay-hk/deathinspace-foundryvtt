@@ -1,4 +1,4 @@
-import AbilityCheckDialog from "../dialog/ability-check-dialog.js";
+import openAbilityCheckDialog from "../dialog/ability-check-dialog.js";
 import openAddItemDialog from "../dialog/add-item-dialog.js";
 import AttackDialog from "../dialog/attack-dialog.js";
 import { diceSound, showDice } from "../dice.js";
@@ -212,10 +212,7 @@ export class DISActor extends Actor {
   }
 
   async showAbilityCheckDialog(ability) {
-    const checkDialog = new AbilityCheckDialog();
-    checkDialog.actor = this;
-    checkDialog.ability = ability;
-    checkDialog.render(true);
+    await openAbilityCheckDialog(this, ability);
   }
 
   formulaForRollType(rollType) {

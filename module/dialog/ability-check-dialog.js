@@ -1,55 +1,46 @@
-export default class AbilityCheckDialog extends Application {
-  /** @override */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    options.id = "ability-check-dialog";
-    options.classes = ["deathinspace"];
-    options.title = game.i18n.localize("DIS.AbilityCheck");
-    options.template =
-      "systems/deathinspace/templates/dialog/ability-check-dialog.html";
-    options.width = 420;
-    options.height = "auto";
-    return options;
-  }
+const TEMPLATE =
+  "systems/deathinspace/templates/dialog/ability-check-dialog.html";
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find(".ability-check-button").click(this._onAbilityCheck.bind(this));
-    html
-      .find("input[name=use-void-point]")
-      .change(this._onUseVoidPointChange.bind(this));
-  }
+export default async function openAbilityCheckDialog(actor, ability) {
+  const template = await foundry.applications.handlebars.renderTemplate(
+    TEMPLATE,
+    {
+      hasVoidPoints: actor.hasVoidPoints,
+      voidPointsClass: actor.hasVoidPoints ? "enabled" : "disabled",
+    },
+  );
+  const content = document.createElement("div");
+  content.innerHTML = template;
 
-  /** @override */
-  getData() {
-    return {
-      hasVoidPoints: this.actor.hasVoidPoints,
-      voidPointsClass: this.actor.hasVoidPoints ? "enabled" : "disabled",
-    };
-  }
+  const formData = await foundry.applications.api.DialogV2.input({
+    id: "ability-check-dialog",
+    classes: ["deathinspace"],
+    window: { title: game.i18n.localize("DIS.AbilityCheck") },
+    position: { width: 420 },
+    content,
+    ok: { label: game.i18n.localize("DIS.Roll") },
+    rejectClose: false,
+    actions: {
+      toggleVoidPoint: (event, target) => {
+        const dialogContent = target.closest(".ability-check-dialog");
+        const normalRoll = dialogContent.querySelector(
+          'input[name="roll-type"][value="normal"]',
+        );
+        const advantageRoll = dialogContent.querySelector(
+          'input[name="roll-type"][value="advantage"]',
+        );
+        normalRoll.checked = !target.checked;
+        advantageRoll.checked = target.checked;
+      },
+    },
+  });
+  if (!formData) return;
 
-  _onUseVoidPointChange(event) {
-    event.preventDefault();
-    const useVoidPoint = $(event.currentTarget).is(":checked");
-    if (useVoidPoint) {
-      $("input[name=roll-type][value=advantage]").prop("checked", true);
-    } else {
-      $("input[name=roll-type][value=normal]").prop("checked", true);
-    }
-  }
-
-  _onAbilityCheck(event) {
-    event.preventDefault();
-    const form = $(event.currentTarget).parents(".ability-check-dialog")[0];
-    // const defenderDRStr = $(form).find("input[name=defender-dr]").val();
-    // const defenderDR = parseInt(defenderDRStr);
-    const rollType = $(form).find("input[name=roll-type]:checked").val();
-    const opposed = $(form).find("input[name=opposed]").is(":checked");
-    const useVoidPoint = $(form)
-      .find("input[name=use-void-point]")
-      .is(":checked");
-    this.close();
-    this.actor.rollAbilityCheck(this.ability, rollType, opposed, useVoidPoint);
-  }
+  const useVoidPoint = Boolean(formData["use-void-point"]);
+  await actor.rollAbilityCheck(
+    ability,
+    formData["roll-type"],
+    Boolean(formData.opposed),
+    useVoidPoint,
+  );
 }
