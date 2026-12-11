@@ -1,32 +1,27 @@
-export default class AddItemDialog extends Application {
-  /** @override */
-  static get defaultOptions() {
-    const options = super.defaultOptions;
-    options.id = "add-item-dialog";
-    options.classes = ["deathinspace"];
-    options.title = game.i18n.localize("DIS.AddItem");
-    options.template =
-      "systems/deathinspace/templates/dialog/add-item-dialog.html";
-    options.width = 420;
-    options.height = "auto";
-    return options;
-  }
+const TEMPLATE = "systems/deathinspace/templates/dialog/add-item-dialog.html";
 
-  /** @override */
-  activateListeners(html) {
-    super.activateListeners(html);
-    html.find(".add-item-button").click(this._onAddItem.bind(this));
-  }
+export default async function openAddItemDialog(actor) {
+  const template = await foundry.applications.handlebars.renderTemplate(
+    TEMPLATE,
+    {},
+  );
+  const content = document.createElement("div");
+  content.innerHTML = template;
 
-  async _onAddItem(event) {
-    event.preventDefault();
-    const form = $(event.currentTarget).parents(".add-item-dialog")[0];
-    const itemData = {
-      name: form.itemname.value,
-      type: form.itemtype.value,
-      data: {},
-    };
-    await this.actor.createEmbeddedDocuments("Item", [itemData]);
-    this.close();
-  }
+  const formData = await foundry.applications.api.DialogV2.input({
+    id: "add-item-dialog",
+    classes: ["deathinspace"],
+    window: { title: game.i18n.localize("DIS.AddItem") },
+    position: { width: 420 },
+    content,
+    ok: { label: game.i18n.localize("DIS.Add") },
+  });
+  if (!formData) return;
+
+  const itemData = {
+    name: formData.itemname,
+    type: formData.itemtype,
+    system: {},
+  };
+  await actor.createEmbeddedDocuments("Item", [itemData]);
 }

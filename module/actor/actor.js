@@ -1,5 +1,5 @@
 import AbilityCheckDialog from "../dialog/ability-check-dialog.js";
-import AddItemDialog from "../dialog/add-item-dialog.js";
+import openAddItemDialog from "../dialog/add-item-dialog.js";
 import AttackDialog from "../dialog/attack-dialog.js";
 import { diceSound, showDice } from "../dice.js";
 import { regenerateCharacter, regenerateNpc } from "../generator.js";
@@ -208,9 +208,7 @@ export class DISActor extends Actor {
   }
 
   async showAddItemDialog() {
-    const dialog = new AddItemDialog();
-    dialog.actor = this;
-    dialog.render(true);
+    await openAddItemDialog(this);
   }
 
   async showAbilityCheckDialog(ability) {
