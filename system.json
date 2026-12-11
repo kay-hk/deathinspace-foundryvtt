@@ -32,7 +32,7 @@
       "type": "Item"
     },
     {
-      "name": "death-in- space-tables",
+      "name": "death-in-space-tables",
       "label": "DEATH IN SPACE (Tables)",
       "system": "deathinspace",
       "path": "./packs/death-in-space-tables",
